@@ -15,7 +15,7 @@ void main() {
   Livro livro2 = Livro(
     "1984",
     1949,
-    3,
+    1,
     "George Orwell",
     54321
   );
@@ -48,7 +48,7 @@ void main() {
   Revista revista1 = Revista(
     "Veja",
     2026,
-    6,
+    1,
     20,
     "Janeiro"
   );
@@ -89,9 +89,43 @@ void main() {
 
   List<ItemBiblioteca> itens = [
     livro1,
+    livro2,
+    livro3,
+    livro4,
+    livro5,
     revista1,
-
+    revista2,
+    revista3,
+    revista4,
+    revista5
   ];
 
-  
+  for(var item in itens){
+    print("Título: ${item.titulo}");
+    print("Ano: ${item.anoPublicacao}");
+    print("Quantidade: ${item.quantidadeCopias}");
+
+    if(item is Livro){
+    print("Autor: ${item.autor}");
+    }
+
+    if(item is Revista){
+    print("Edição: ${item.numeroEdicao}");
+    }
+
+    print("-----------------");
+  }
+
+  livro1.emprestar();
+  livro2.emprestar();
+  livro3.emprestar();
+
+  revista1.emprestar();
+  revista2.emprestar();
+  revista3.emprestar();
+
+  for (var item in itens) {
+  print("${item.titulo}: ${item.quantidadeCopias}");
+  }
+
 }
