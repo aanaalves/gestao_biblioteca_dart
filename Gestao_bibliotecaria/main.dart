@@ -119,12 +119,28 @@ void main() {
   }
 
   livro1.emprestar();
+    livro1.dataEmprestimo = 
+      DateTime.now().subtract(Duration(days: 10));
+
   livro2.emprestar();
+    livro2.dataEmprestimo =
+      DateTime.now().subtract(Duration(days: 5));
+
   livro3.emprestar();
+    livro3.dataEmprestimo =
+      DateTime.now().subtract(Duration(days: 8));
 
   revista1.emprestar();
+    revista1.dataEmprestimo =
+      DateTime.now().subtract(Duration(days: 15));
+
   revista2.emprestar();
+    revista2.dataEmprestimo =
+      DateTime.now().subtract(Duration(days: 12));
+
   revista3.emprestar();
+    revista3.dataEmprestimo =
+      DateTime.now().subtract(Duration(days: 9));
 
   print("--------------------------------");
 
@@ -136,11 +152,11 @@ void main() {
   revista2.devolver();
   revista3.devolver();
 
+  print("Quantidade atual de exemplares:");
 
   for (var item in itens) {
-  print("Quantidade atual de exemplares");
-  print("${item.titulo}: ${item.quantidadeCopias}");
-  print("................................");
+  
+    print("${item.titulo}: ${item.quantidadeCopias}");
   }
 
 }
