@@ -24,9 +24,17 @@ class ItemBiblioteca {
     }
   }
 
-  void devolver() {
+  void devolver(int diasAtraso) {
     quantidadeCopias++;
 
+    double valorFinal = 
+        precoEmprestimo + (diasAtraso * multaPorDia);
+
+
+    print("Título: $titulo");
     print("Item devolvido");
+    print("Dias de atraso: $diasAtraso");
+    print("Valor total: R\$${valorFinal}");
+    print("--------------------------------");
   }
 }

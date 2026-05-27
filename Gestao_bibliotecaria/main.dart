@@ -113,7 +113,7 @@ void main() {
     print("Edição: ${item.numeroEdicao}");
     }
 
-    print("-----------------");
+    print("--------------------------------");
   }
 
   livro1.emprestar();
@@ -124,8 +124,21 @@ void main() {
   revista2.emprestar();
   revista3.emprestar();
 
+  print("--------------------------------");
+
+  livro1.devolver(3);
+  livro2.devolver(1);
+  livro3.devolver(7);
+
+  revista1.devolver(5);
+  revista2.devolver(2);
+  revista3.devolver(0);
+
+
   for (var item in itens) {
+  print("Quantidade atual de exemplares");
   print("${item.titulo}: ${item.quantidadeCopias}");
+  print("...................................");
   }
 
 }
