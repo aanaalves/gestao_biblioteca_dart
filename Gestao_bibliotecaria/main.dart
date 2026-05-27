@@ -64,7 +64,7 @@ void main() {
   Revista revista3 = Revista(
     "Exame",
     2026,
-    5,
+    3,
     15,
     "Março"
   );
@@ -107,10 +107,12 @@ void main() {
 
     if(item is Livro){
     print("Autor: ${item.autor}");
+    print("Código identificador(ISBN): ${item.isbn}");
     }
 
     if(item is Revista){
     print("Edição: ${item.numeroEdicao}");
+    print("Mês de publicação: ${item.mesPublicacao}");
     }
 
     print("--------------------------------");
@@ -126,19 +128,19 @@ void main() {
 
   print("--------------------------------");
 
-  livro1.devolver(3);
-  livro2.devolver(1);
-  livro3.devolver(7);
+  livro1.devolver();
+  livro2.devolver();
+  livro3.devolver();
 
-  revista1.devolver(5);
-  revista2.devolver(2);
-  revista3.devolver(0);
+  revista1.devolver();
+  revista2.devolver();
+  revista3.devolver();
 
 
   for (var item in itens) {
   print("Quantidade atual de exemplares");
   print("${item.titulo}: ${item.quantidadeCopias}");
-  print("...................................");
+  print("................................");
   }
 
 }

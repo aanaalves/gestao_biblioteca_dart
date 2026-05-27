@@ -5,6 +5,7 @@ class ItemBiblioteca {
   int quantidadeCopias;
   double precoEmprestimo;
   double multaPorDia;
+  DateTime? dataEmprestimo;
 
   ItemBiblioteca(
     this.titulo,
@@ -18,14 +19,31 @@ class ItemBiblioteca {
     if(quantidadeCopias > 0){
       quantidadeCopias--;
 
+      dataEmprestimo = DateTime.now();
+
       print("Empréstimo realizado");
     } else {
       print("Item indisponível");
     }
+
   }
 
-  void devolver(int diasAtraso) {
+  void devolver() {
     quantidadeCopias++;
+
+    DateTime hoje = DateTime.now();
+
+    Duration diferenca = 
+        hoje.difference(dataEmprestimo!);
+
+    int dias = diferenca.inDays;
+
+    int diasAtraso = dias -7;
+
+    if(diasAtraso < 0){
+      diasAtraso = 0;
+    }
+
 
     double valorFinal = 
         precoEmprestimo + (diasAtraso * multaPorDia);
